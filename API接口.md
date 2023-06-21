@@ -1,46 +1,153 @@
 # User APIs
 
-1. 用户注册与登录
+### 用户注册与登录
 
-注册: POST /api/users/register
+**1.注册** 
 
-输入：用户名、密码、电子邮件等
-输出：用户ID、注册状态信息等
-登录: POST /api/users/login
+请求方式：POST /api/users/register
 
-输入：用户名、密码
-输出：用户ID、Token、登录状态信息等
-2. 提问功能
+| 参数名   | 参数类型 | 描述     |
+| -------- | -------- | -------- |
+| username | string   | 用户名   |
+| password | string   | 用户密码 |
+| email    | string   | 电子邮件 |
 
-创建问题: POST /api/questions
+返回值：
 
-输入：用户ID、问题标题、问题描述、相关标签等
-输出：问题ID、创建状态信息等
-查看问题: GET /api/questions/{question_id}
+| 参数名     | 参数类型 | 描述            |
+| ---------- | -------- | --------------- |
+| user_id    | integer  | 用户ID          |
+| status     | string   | 注册状态信息    |
 
-输入：问题ID
-输出：问题标题、问题描述、提问者、相关回答等
-3. 回答功能
+**2.登录** 
 
-创建回答: POST /api/answers
+请求方式：POST /api/users/login
 
-输入：用户ID、问题ID、回答内容等
-输出：回答ID、创建状态信息等
-查看回答: GET /api/answers/{answer_id}
+| 参数名   | 参数类型 | 描述     |
+| -------- | -------- | -------- |
+| username | string   | 用户名   |
+| password | string   | 用户密码 |
 
-输入：回答ID
-输出：回答内容、回答者、回答时间、相关评论等
-4. 大模型解答
+返回值：
 
-获取初步答案: POST /api/chatglm/ask
-输入：问题内容
-输出：大模型的初步答案
-5. 搜索功能
+| 参数名   | 参数类型 | 描述           |
+| -------- | -------- | -------------- |
+| user_id  | integer  | 用户ID         |
+| token    | string   | 用户认证token |
+| status   | string   | 登录状态信息   |
+
+### 提问功能
+
+**3.创建问题** 
+
+请求方式：POST /api/questions
+
+| 参数名     | 参数类型 | 描述       |
+| ---------- | -------- | ---------- |
+| user_id    | integer  | 用户ID     |
+| title      | string   | 问题标题   |
+| description| string   | 问题描述   |
+| tags       | string   | 相关标签   |
+
+返回值：
+
+| 参数名     | 参数类型 | 描述           |
+| ---------- | -------- | -------------- |
+| question_id| integer  | 问题ID         |
+| status     | string   | 创建状态信息   |
+
+**4.查看问题** 
+
+请求方式：GET /api/questions/{question_id}
+
+输入值：
+
+| 参数名      | 参数类型 | 描述     |
+| ----------- | -------- | -------- |
+| question_id | integer  | 问题ID   |
+
+返回值：
+
+| 参数名      | 参数类型 | 描述     |
+| ----------- | -------- | -------- |
+| title       | string   | 问题标题 |
+| description | string   | 问题描述 |
+| asker       | string   | 提问者   |
+| answers     | array    | 相关回答 |
+
+### 回答功能
+
+**5.创建回答** 
+
+请求方式：POST /api/answers
+
+| 参数名   | 参数类型 | 描述       |
+| -------- | -------- | ---------- |
+| user_id  | integer  | 用户ID     |
+| question_id | integer | 问题ID    |
+| content  | string   | 回答内容   |
+
+返回值：
+
+| 参数名     | 参数类型 | 描述           |
+| ---------- | -------- | -------------- |
+| answer_id  | integer  | 回答ID         |
+| status     | string   | 创建状态信息   |
+
+**查看回答** 
+
+请求方式：GET /api/answers/{answer_id}
+
+输入值：
+
+| 参数名    | 参数类型 | 描述     |
+| --------- | -------- | -------- |
+| answer_id | integer  | 回答ID   |
+
+返回值：
+
+| 参数名    | 参数类型 | 描述     |
+| --------- | -------- | -------- |
+| content   | string   | 回答内容 |
+| responder | string   | 回答者   |
+| time      | datetime | 回答时间 |
+| comments  | array    | 相关评论 |
+
+### 大模型解答
+
+**获取初步答案
+ChatGPT
+**
+
+请求方式：POST /api/chatglm/ask
+
+输入值：
+
+| 参数名  | 参数类型 | 描述     |
+| ------- | -------- | -------- |
+| content | string   | 问题内容 |
+
+返回值：
+
+| 参数名  | 参数类型 | 描述               |
+| ------- | -------- | ------------------ |
+| answer  | string   | 大模型的初步答案   |
+
+
+
+---
+(先做上面的这些吧)
+
+
+
+
+
+### 5. 搜索功能
 
 搜索: GET /api/search
 输入：搜索词
 输出：搜索结果列表（包括问题、回答、用户等）
-6. 评论与评价
+### 6. 评论与评价
 
 创建评论: POST /api/comments
 
@@ -51,12 +158,12 @@
 输入：评论ID
 输出：评论内容、评论者、评论时间等
 
-7. 首页
+### 7. 首页
 
 获取首页: GET /api/home
 输入：无
 输出：包含热门问题、热门回答、推荐用户等的首页信息
-8. 个人主页
+### 8. 个人主页
 
 获取用户详情: GET /api/users/{user_id}
 
@@ -66,7 +173,8 @@
 
 输入：用户ID，需要修改的用户信息（例如昵称、简介等）
 输出：修改状态信息
-9. 消息通知
+
+### 9. 消息通知
 
 获取消息列表: GET /api/notifications
 
@@ -76,7 +184,8 @@
 
 输入：接收者用户ID、消息内容
 输出：消息ID、创建状态信息
-10. 标签分类
+
+### 10. 标签分类
 
 创建标签: POST /api/tags
 
@@ -86,7 +195,8 @@
 
 输入：标签ID
 输出：标签名、包含该标签的问题列表
-11. 举报与审核
+
+### 11. 举报与审核
 
 创建举报: POST /api/reports
 
