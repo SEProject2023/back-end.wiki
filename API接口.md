@@ -115,10 +115,6 @@
 
 ### 大模型解答
 
-**获取初步答案
-ChatGPT
-**
-
 请求方式：POST /api/chatglm/ask
 
 输入值：
