@@ -36,9 +36,22 @@
 | token    | string   | 用户认证token |
 | status   | string   | 登录状态信息   |
 
+**3.退出登录**
+
+- **请求URL:** `POST /api/users/logout`
+- **请求方式：** POST
+- **请求参数：** None
+- **返回实例：** 
+  ```json
+  {
+    "status": "success",
+    "message": "User logged out"
+  }
+
+
 ### 提问功能
 
-**3.创建问题** 
+**4.创建问题** 
 
 请求方式：POST /api/questions
 
@@ -56,7 +69,7 @@
 | question_id| integer  | 问题ID         |
 | status     | string   | 创建状态信息   |
 
-**4.查看问题** 
+**5.查看问题** 
 
 请求方式：GET /api/questions/{question_id}
 
@@ -77,7 +90,7 @@
 
 ### 回答功能
 
-**5.创建回答** 
+**6.创建回答** 
 
 请求方式：POST /api/answers
 
@@ -113,7 +126,7 @@
 | time      | datetime | 回答时间 |
 | comments  | array    | 相关评论 |
 
-### 大模型解答
+### 7.大模型解答
 
 请求方式：POST /api/chatglm/ask
 
