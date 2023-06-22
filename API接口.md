@@ -36,17 +36,21 @@
 | token    | string   | 用户认证token |
 | status   | string   | 登录状态信息   |
 
+
 **3.退出登录**
 
-- **请求URL:** `POST /api/users/logout`
-- **请求方式：** POST
-- **请求参数：** None
-- **返回实例：** 
-  ```json
-  {
-    "status": "success",
-    "message": "User logged out"
-  }
+请求方式：POST /api/users/logout
+
+| 参数名   | 参数类型 | 描述     |
+| -------- | -------- | -------- |
+| -        | -        | -        |
+
+返回值：
+
+| 参数名   | 参数类型 | 描述           |
+| -------- | -------- | -------------- |
+| status   | string   | 退出登录状态   |
+| message  | string   | 状态信息描述   |
 
 
 ### 提问功能
