@@ -128,7 +128,6 @@
 | content   | string   | 回答内容 |
 | responder | string   | 回答者   |
 | time      | datetime | 回答时间 |
-| comments  | array    | 相关评论 |
 
 ### 7.大模型解答
 
