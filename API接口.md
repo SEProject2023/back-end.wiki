@@ -77,8 +77,6 @@
 
 请求方式：GET /api/questions/{question_id}
 
-输入值：
-
 | 参数名      | 参数类型 | 描述     |
 | ----------- | -------- | -------- |
 | question_id | integer  | 问题ID   |
