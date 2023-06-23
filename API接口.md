@@ -115,8 +115,6 @@
 
 请求方式：GET /api/answers/{answer_id}
 
-输入值：
-
 | 参数名    | 参数类型 | 描述     |
 | --------- | -------- | -------- |
 | answer_id | integer  | 回答ID   |
