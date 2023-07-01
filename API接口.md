@@ -174,7 +174,8 @@ ps:将问题ID作为URL的一部分，通过POST请求发送给后端服务器�
 | 参数名    | 参数类型 | 描述     |
 | --------- | -------- | -------- |
 | questions | array    | 问题列表 |
-| answers   | array    | 回答列表 |
+| answers   | array    | 用户回答列表 |
+| chatglm_answers | array    | chatglm回答列表 |
 
 
 
@@ -182,7 +183,7 @@ ps:将问题ID作为URL的一部分，通过POST请求发送给后端服务器�
 
 | 参数名      | 参数类型 | 描述       |
 | ----------- | -------- | ---------- |
-| question_id | integer  | 问题ID     |
+| id | integer  | 问题ID     |
 | title       | string   | 问题标题   |
 | asker       | string   | 提问者名字 |
 
@@ -190,11 +191,16 @@ ps:将问题ID作为URL的一部分，通过POST请求发送给后端服务器�
 
 | 参数名      | 参数类型 | 描述       |
 | ----------- | -------- | ---------- |
-| answer_id   | integer  | 回答ID     |
+| id   | integer  | 回答ID     |
 | content     | string   | 回答内容   |
 | responder   | string   | 回答者名字 |
 
+回答列表`chatglm_answers`中的每个元素：
 
+| 参数名      | 参数类型 | 描述       |
+| ----------- | -------- | ---------- |
+| id   | integer  | chatglm回答ID     |
+| content     | string   | 回答内容   |
 
 
 
