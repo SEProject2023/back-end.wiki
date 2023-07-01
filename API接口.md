@@ -251,34 +251,12 @@ ps:将问题ID作为URL的一部分，通过POST请求发送给后端服务器�
 | content     | string   | 回答内容   |
 
 
----
-
-##### **11.编辑个人资料** 
-
-请求方式：PUT /api/users/{user_id}
-
-输入值：
-
-| 参数名    | 参数类型 | 描述               |
-| --------- | -------- | ------------------ |
-| user_id   | integer  | 用户ID             |
-| user_info | object   | 需要修改的用户信息 |
-
-返回值：
-
-| 参数名 | 参数类型 | 描述         |
-| ------ | -------- | ------------ |
-| status | string   | 修改状态信息 |
-
-
-
-
 
 ### 搜索功能
 
-##### **12.搜索** 
+##### **11.搜索** 
 
-请求方式：GET /api/search
+请求方式：GET /api/search/?search_term=<search_str>
 
 输入值：
 
@@ -296,18 +274,35 @@ ps:将问题ID作为URL的一部分，通过POST请求发送给后端服务器�
 
 | 参数名        | 参数类型 | 描述                           |
 | ------------- | -------- | ------------------------------ |
-| category      | string   | 结果类型（问题/回答/用户等）   |
+| category      | string   | 结果类型（问题(question)/回答(answer, answer_chatglm)/用户(user)）   |
 | id            | integer  | 结果ID                         |
-| title/content | string   | 结果标题或者内容               |
-| user          | string   | 问题的提问者/回答的回答者/用户名 |
+| title/content | string   | 结果标题或者内容       （可选）        |
+| username          | string   | 用户名（可选） |
 
-具体展示哪些字段取决于`category`。比如对于问题，可能有`id`，`title`，`user`。对于用户，可能只有`id`，`user`。
+具体展示哪些字段取决于`category`。
 
-注意：这里的设计可能需要后端进行比较复杂的查询和数据格式化，因为它需要在多个模型（如问题、回答、用户等）中进行搜索，并按一定的格式返回结果。对于大型项目来说，可能需要引入专门的搜索引擎（如ElasticSearch）来处理这种复杂的搜索需求。
-
-
+除了必须有的`category`字段之外，对于问题，还有`id`，`title`，`user`。对于用户，还有`id`，`username`。对于大模型解答，还有`id`，`content`。
 
 
+
+---
+
+##### **12.编辑个人资料** 
+
+请求方式：PUT /api/users/{user_id}
+
+输入值：
+
+| 参数名    | 参数类型 | 描述               |
+| --------- | -------- | ------------------ |
+| user_id   | integer  | 用户ID             |
+| user_info | object   | 需要修改的用户信息 |
+
+返回值：
+
+| 参数名 | 参数类型 | 描述         |
+| ------ | -------- | ------------ |
+| status | string   | 修改状态信息 |
 
 
 
