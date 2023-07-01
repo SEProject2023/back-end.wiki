@@ -202,7 +202,7 @@ ps:将问题ID作为URL的一部分，通过POST请求发送给后端服务器�
 
 
 
----
+
 
 
 ### 个人主页
@@ -235,23 +235,23 @@ ps:将问题ID作为URL的一部分，通过POST请求发送给后端服务器�
 | --------- | -------- | ---------- |
 | user_id   | integer  | 用户ID     |
 | username  | string   | 用户名字   |
-| bio       | string   | 用户简介   |
 
 用户提问列表`user_questions`中的每个元素：
 
 | 参数名      | 参数类型 | 描述       |
 | ----------- | -------- | ---------- |
-| question_id | integer  | 问题ID     |
+| id | integer  | 问题ID     |
 | title       | string   | 问题标题   |
 
 用户回答列表`user_answers`中的每个元素：
 
 | 参数名      | 参数类型 | 描述       |
 | ----------- | -------- | ---------- |
-| answer_id   | integer  | 回答ID     |
+| id   | integer  | 回答ID     |
 | content     | string   | 回答内容   |
 
 
+---
 
 ##### **11.编辑个人资料** 
 
