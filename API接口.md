@@ -256,7 +256,7 @@ ps:将问题ID作为URL的一部分，通过POST请求发送给后端服务器�
 
 ##### **11.搜索** 
 
-请求方式：GET /api/search/?search_term=<search_str>
+请求方式：GET /api/search?search_term=<search_str>
 
 输入值：
 
